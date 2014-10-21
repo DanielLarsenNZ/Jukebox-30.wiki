@@ -4,6 +4,6 @@ This wiki has some retrospective notes on the learning and discovery from this p
 
 ## Contents
 
-* <Azure-Storage-SDK-for-Node.js-debacle>
+* [Azure Storage SDK for Node.js debacle](Azure-Storage-SDK-for-Node.js-debacle)
 
 
