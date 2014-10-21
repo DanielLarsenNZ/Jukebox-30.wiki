@@ -4,6 +4,6 @@ This wiki has some retrospective notes on the learning and discovery from this p
 
 ## Contents
 
-* [Azure Table Storage SDK debacle]
+* <Azure-Storage-SDK-for-Node.js-debacle>
 
 
