@@ -15,9 +15,9 @@ var jukebox = { id:{"_":"abc123"}, name:{"_":"My awesome Jukebox"}, whenCreated:
 
 The SDK provides a `azure.TableUtilities.entityGenerator` helper function but it requires you to specify the type when setting each property. See [How to use Table Storage](http://azure.microsoft.com/en-us/documentation/articles/storage-nodejs-how-to-use-table-storage/#add-entity) to see what I mean.
 
-This was all made clear to me in [@Philoushka](https://twitter.com/Philoushka)'s excellent blog post [Azure Table Storage Library For Node.js Frustrations](http://www.devtxt.com/blog/azure-table-storage-library-for-nodejs-frustrations)
+This was all made clear to me in [@Philoushka](https://twitter.com/Philoushka)'s excellent blog post [Azure Table Storage Library For Node.js Frustrations](http://www.devtxt.com/blog/azure-table-storage-library-for-nodejs-frustrations).
 
-This is a pain and is obviously not as easy and simple as the old API. I think Node.js devs would like a simple entity story, even if it is not as good. Knowing Microsoft they will have an answer for this, but in the meantime I found a helper function in azure-common that helps to map entity properties to those that Table Storage is expecting.
+This is a pain and is obviously not as easy and simple as the old API. I think Node.js devs would like a simple entity story, even if it is not as flexible and reliable. Knowing Microsoft they will have an answer for this, but in the meantime I found a helper function in azure-common that helps to map entity properties to those that Table Storage is expecting.
 
 So now you can find two helper functions in [tablestorage.js](https://github.com/DanielLarsenNZ/Hacking-on-Azure/blob/68d7e1b4a6f932b94ec7bfbc4ba18ba9656a21e2/Jukebox.Web/services/tablestorage.js#L83), `mapToEntity()` and `mapToEntry()` which extend @Philoushka's mapper idea with automatic typing.
 
