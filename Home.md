@@ -6,6 +6,11 @@ This wiki has some retrospective notes on the learning and discovery from this p
 
 * [Azure Storage SDK for Node.js debacle](Azure-Storage-SDK-for-Node.js-debacle)
 
+## Todo
+
+### Github and Git
+* Git wiki is a repo: http://brendancleary.com/2013/03/08/including-a-github-wiki-in-a-repository-as-a-submodule/
+
 ## Links
 * [Microsoft Azure Storage SDK for Node.js](https://github.com/Azure/azure-storage-node)
 * http://azure.microsoft.com/en-us/documentation/articles/storage-nodejs-how-to-use-table-storage/
