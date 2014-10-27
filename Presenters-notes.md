@@ -40,6 +40,9 @@ Hacking on Azure
 	- Only thing you can't do with this API is play fill tracks :\	
 	- http://music.xbox.com/Developer
 		- Xbox Music API (released July 2014) promises to allow playing of full tracks (you must apply) and is (apparently) monetised through an Affiliate program.
+		- [GET /artists](http://msdn.microsoft.com/en-us/library/dn546680.aspx)
+	
+	HERE
 	
 035 JUKEBOX.WEB
 	- Node.js
