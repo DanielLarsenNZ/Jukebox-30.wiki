@@ -53,3 +53,13 @@ These are notes cut from the standard one-hour presentation.
 
 ##	GIT & GITHUB
 - git stash is your friend - http://git-scm.com/docs/git-stash
+
+## WebJobs
+
+- GitHub deploy
+	- Project=Jukebox.Web (Kudu)
+		- [use .deployment file](https://github.com/projectkudu/kudu/wiki/Customizing-deployments)
+- Deploying WebJobs (App_Data folder/)
+	- 
+	- Post-build step
+- [[Logging](http://blog.amitapple.com/post/2014/06/azure-website-logging/)]

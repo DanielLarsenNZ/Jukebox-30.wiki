@@ -29,3 +29,6 @@ WebJobs
 * [Angular multi-view routing](https://docs.angularjs.org/tutorial/step_07)
 * [IE caching "bug"](http://stackoverflow.com/questions/16098430/angular-ie-caching-issue-for-http)
 
+#### Mobile
+
+* http://blog.gopherwoodstudios.com/2012/07/enabling-html5-audio-playback-on-ios.html

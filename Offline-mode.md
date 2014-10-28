@@ -31,7 +31,7 @@ that checks if isOffline and if so, returns the static `offline.html` instead of
 
 One gotcha is that since we are using [iisnode](https://github.com/tjanczuk/iisnode), IIS has it's own
 builtin handlers for HTTP Errors and will rewrite your response body if you return an HTTP 503 status. 
-This is _really annoying_ but easily fixed with the `httpErrors` element of `system.webServer` in `web.config`:
+This is _really annoying_ but [easily fixed](http://serverfault.com/a/278262) with the `httpErrors` element of `system.webServer` in `web.config`:
 
 ```xml
 <system.webServer>

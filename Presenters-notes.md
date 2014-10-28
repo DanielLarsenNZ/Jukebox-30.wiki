@@ -1,10 +1,34 @@
 Hacking on Azure - presenter's notes.
 
+## 00 : PREP
+
+1. Visual Studio running
+1. Skype, Dropbox, etc, stopped.
+1. Power > High Performance
+1. On-access scan > Off
+1. Un-mount drives that aren't needed.
+1. All other apps off.
+1. Superfluous Browser tabs closed.
+1. Demo pages loaded.
+    1. Jukebox 30 checker board
+    1. Spotify Web API links
+1. PowerPoint running
+1. Presenter remote plugged in and switched on
+1. Console default font size 28
+1. PS default font size, properties font size 24
+1. PS `cd D:\Daniel\Github\Hacking-on-Azure; cls`
+1. Jukebox solution open.
+1. Prime New Azure Portal
+    1. Open Monaco
+    1. Turn on Application logs
+
 ## 00 : SPLASH
 
-## 05 : INTRO
+
+## 00 : INTRO
  
-## 10 : Node.js in Azure Websites
+
+## 05 : Node.js in Azure Websites
 
 - Uses [iisnode](https://github.com/tjanczuk/iisnode), which hosts Node.js apps in IIS - why?
 	- On Linux: NGINX + Node.js. On Windows: IIS + Node.js.
@@ -15,7 +39,8 @@ Hacking on Azure - presenter's notes.
 	- Web Essentials
 	- [NTVS 1.0 beta 2](http://nodejstools.codeplex.com/)
 
-## 15 : DEMO - Node.js + NTVS + Azure Websites
+
+## 10 : DEMO - Node.js + NTVS + Azure Websites (15)
 
 - New Project > JavaScript > Node.js > Azure Express Application
 	- Gotcha: Turn off intellisense for Node.js editor.
@@ -30,10 +55,10 @@ Hacking on Azure - presenter's notes.
 - Implement /api/scouts/
 - Postman GET /api/scouts/ - 200 OK
 	- _Can save in a collection and run automatically using Newman_
-- _Now can push to Github for deploy to Azure - has everyone seen this?_
+- _Now can publish to Azure using Web Publish or Github deploy_
 
-		
-## 25 : SPOTIFY WEB API
+
+## 25 : SPOTIFY WEB API (10)
 
 - It's not the Desktop API (SpotifyLib). Web API released in June 2014
 - [https://developer.spotify.com/web-api/](https://developer.spotify.com/web-api/)
@@ -44,17 +69,44 @@ Hacking on Azure - presenter's notes.
 	- [GET /artists](http://msdn.microsoft.com/en-us/library/dn546680.aspx)
 - [Thirtify](http://lab.possan.se/thirtify)
 
-## 35 : Jukebox 30
-- My goal is to build a demo app that goes beyond "Hello World" and Azure Websites 101, because this way I will try harder to get the technology to achieve
-  what I want "as a user".
+## 35 : Jukebox 30 (10)
+- (Start up 4 Chrome instances, new Jukebox, checkerboard synced players)
 - Demo app is a Jukebox-style Radio app plays a random track from a playlist on multiple web clients. It uses socket.io to keep the players in sync so that
   Alice and Bob and their friends can enjoy the same track at the same moment in time.
 - Because of the Spotify limitation on playing full tracks, only the 30" previews are used, hence _"Jukebox 30"_.
 	- This also keeps the demo simple as no authentication is needed to play 30" previews, and I can avoid complex playhead syncronisation logic.
-- *Feature map*
-- *Architecture*
-		
-## 40 : Express API, Table Storage
+- Architecture
+- "New" Azure Portal
+    - Streaming logs
+    - Console
+    - Webtests
+    - Monaco
+
+
+## 45 : Queue Storage, WebJobs
+- [About Azure Queue Storage](http://azure.microsoft.com/en-us/documentation/articles/storage-dotnet-how-to-use-queues/)
+
+
+## 45 : WALKTHROUGH: Queue Storage, WebJobs (10)
+
+- Queue Storage in Node.js
+    - POST /api/jukeboxes/:id/tracks
+    - api.js > importPlaylist()
+    - queuestorage.js > createMessage()
+- WebJobs SDK
+    - Jukebox.WebJobs.exe
+    - `JobHost.RunAndBlock()`
+    - `QueueTrigger` replaces lines of code
+        - polls queue with exponential backoff strategy
+        - logs to a dashboard (Kudu)
+        - Poison message handling -> poison queue
+    - WebJob is deployed with the website 
+        - (_there is a trick for that_) Publish wizard DNG
+- GOTCHA: MaxPollingInterval (!) 
+	- [Defaults to 10 mins](http://azure.microsoft.com/blog/2014/08/21/announcing-the-0-4-0-beta-preview-of-microsoft-azure-webjobs-sdk/)
+
+
+## 55 : WALKTHROUGH: Express API, Table Storage (10)
 - Anatomy of an API call implemented in Express
 - List Jukeboxes
 - [Fiddler: Observe GET /api/jukeboxes]
@@ -67,23 +119,8 @@ Hacking on Azure - presenter's notes.
 	- [Properties with default values are dropped.]
 
 
-## 50 : Queue Storage, WebJobs
-
-- WebJobs SDK
-- Table Storage
-- GitHub deploy
-	- Project=Jukebox.Web (Kudu)
-		- [use .deployment file](https://github.com/projectkudu/kudu/wiki/Customizing-deployments)
-- Deploying WebJobs (App_Data folder/)
-	- Publish wizard DNG
-	- Post-build step
-- [[Logging](http://blog.amitapple.com/post/2014/06/azure-website-logging/)]
-- MaxPollingInterval (!) 
-	- [Defaults to 10 mins](http://azure.microsoft.com/blog/2014/08/21/announcing-the-0-4-0-beta-preview-of-microsoft-azure-webjobs-sdk/)
-
-
-## 60 : OUTRO
+## 65 : OUTRO
 - Recap
 
 
-## 65 : Questions
+## 70 : Questions?
