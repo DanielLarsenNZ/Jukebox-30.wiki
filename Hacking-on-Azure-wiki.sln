@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.30723.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{E45381F5-D53B-4AD9-A07B-4C184D3B213D}"
+	ProjectSection(SolutionItems) = preProject
+		Azure-Storage-SDK-for-Node.js-debacle.md = Azure-Storage-SDK-for-Node.js-debacle.md
+		Express-js.md = Express-js.md
+		Home.md = Home.md
+		More-Presenters-notes.md = More-Presenters-notes.md
+		Node-js.md = Node-js.md
+		NTVS.md = NTVS.md
+		Presenters-notes.md = Presenters-notes.md
+		WE-Markdown.css = WE-Markdown.css
+		WebEssentials-Settings.json = WebEssentials-Settings.json
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

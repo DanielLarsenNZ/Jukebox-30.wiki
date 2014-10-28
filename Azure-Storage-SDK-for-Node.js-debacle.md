@@ -1,6 +1,6 @@
 Azure SDK teams merged the Table Storage APIs halfway through my project, I assume for good reason, but frustrating none the less. In the old "azure" NPM package you could just insert a simple entity like this:
 
-```
+```javascript
 var jukebox = { id:"abc123", name:"My awesome Jukebox", whenCreated:new Date() };
 tableService.insertEntity("jukeboxes", jukebox, function (error) {
     // ...
@@ -9,7 +9,7 @@ tableService.insertEntity("jukeboxes", jukebox, function (error) {
 
 Now `insertEntity()` expects a more complex entity, like this. Note the type meta-data on the Date property:
 
-```
+```javascript
 var jukebox = { id:{"_":"abc123"}, name:{"_":"My awesome Jukebox"}, whenCreated:{"_":new Date(), "$":"Edm.Date" };
 ```
 
@@ -21,7 +21,7 @@ This is a pain and is obviously not as easy and simple as the old API. I think N
 
 So now you can find two helper functions in [tablestorage.js](https://github.com/DanielLarsenNZ/Hacking-on-Azure/blob/68d7e1b4a6f932b94ec7bfbc4ba18ba9656a21e2/Jukebox.Web/services/tablestorage.js#L83), `mapToEntity()` and `mapToEntry()` which extend @Philoushka's mapper idea with automatic typing.
 
-```
+```javascript
 var mapToEntity = function(entry) {
 	var entity = new Object();
 	entity._entry = entry;
@@ -32,7 +32,7 @@ var mapToEntity = function(entry) {
 }
 ```
 
-```
+```javascript
 var mapToEntry = function (entity) {
 	var edmType = _common.edmType;
 	

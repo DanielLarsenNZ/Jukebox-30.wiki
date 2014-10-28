@@ -1,4 +1,4 @@
-#Hacking on Azure
+Hacking on Azure - presenter's notes.
 
 ## 00 : SPLASH
 
