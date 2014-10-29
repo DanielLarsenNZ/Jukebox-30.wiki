@@ -21,6 +21,7 @@ Hacking on Azure - presenter's notes.
 1. Prime New Azure Portal
     1. Open Monaco
     1. Turn on Application logs
+1. Stopwatch
 
 ## 00 : SPLASH
 
@@ -69,6 +70,7 @@ Hacking on Azure - presenter's notes.
 	- [GET /artists](http://msdn.microsoft.com/en-us/library/dn546680.aspx)
 - [Thirtify](http://lab.possan.se/thirtify)
 
+
 ## 35 : Jukebox 30 (10)
 - (Start up 4 Chrome instances, new Jukebox, checkerboard synced players)
 - Demo app is a Jukebox-style Radio app plays a random track from a playlist on multiple web clients. It uses socket.io to keep the players in sync so that
@@ -78,17 +80,34 @@ Hacking on Azure - presenter's notes.
 - Architecture
 - "New" Azure Portal
     - Streaming logs
-    - Console
-    - Webtests
-    - Monaco
 
 
-## 45 : Queue Storage, WebJobs
+## 45 : Queue Storage, WebJobs (10)
+- Queue Pattern
+    - Keeps the UI responsive by adding Messages to a Queue. These messages are de-queued later on and de-serialised into
+      data that is used in a long-running task.
+    - In this case, the long running tasks is a call to a 3rd-party API (Spotify) for a large list of tracks that are then
+      imported into Table Storage.
 - [About Azure Queue Storage](http://azure.microsoft.com/en-us/documentation/articles/storage-dotnet-how-to-use-queues/)
+    - Beautifully simple REST API. Wrapped by Libraries for Node.js, .NET... 
+    - String message up to 64KB.
+    - Practically unlimited Queue size, limited only by the size of your Storage Account (currently 200TB).
+    - Geo/Zone/Local redundancy. At a minimum there will be 3 copies of your data in the Azure Data Centre.
+    - You must Request to de-queue. This means Polling. There is no event or websocket system.
+    - Cheap. Charged by requests per month and total storage size.
+    - If you needInstant Notification, Guaranteed Delivery, FIFO and other enterprise Service Bus features, consider 
+      Azure ServiceBus, which is also supported out of the box by the Azure Storage SDK for Node.js and the WebJobs SDK.
+- About WebJobs
+    - Simple jobs that can run continuously (endless loop) or to a schedule.
+    - Jobs can be EXEs, .JS and more.
+    - Can run in same Azure Website as Appor in a standalone Azure Website.
+    - Continuous requires “Always On”requires Basic or Standard plan.
+    - WebJobs SDK is a .NET library that simplifies Queue polling, poison message handling, etc.
 
 
-## 45 : WALKTHROUGH: Queue Storage, WebJobs (10)
+## 55 : WALKTHROUGH: Queue Storage, WebJobs (10)
 
+- (Stop the Jukebox30 WebJob)
 - Queue Storage in Node.js
     - POST /api/jukeboxes/:id/tracks
     - api.js > importPlaylist()
@@ -106,21 +125,17 @@ Hacking on Azure - presenter's notes.
 	- [Defaults to 10 mins](http://azure.microsoft.com/blog/2014/08/21/announcing-the-0-4-0-beta-preview-of-microsoft-azure-webjobs-sdk/)
 
 
-## 55 : WALKTHROUGH: Express API, Table Storage (10)
-- Anatomy of an API call implemented in Express
-- List Jukeboxes
-- [Fiddler: Observe GET /api/jukeboxes]
+## 65 : WALKTHROUGH: Express API, Table Storage (10)
 - Postman: Call /api/jukeboxes
 - NTVS: Debug with breakpoint in app.js and explore:
 - jukeboxservice.js
 + tablestorage.js
 	- Mapping "entries" to "entities"
 	- When querying, there is no order by, but results are sorted by Partition Key, then Row Key.
-	- [Properties with default values are dropped.]
 
 
-## 65 : OUTRO
+## 75 : OUTRO (5)
 - Recap
 
 
-## 70 : Questions?
+## 80 : Questions? (10)
