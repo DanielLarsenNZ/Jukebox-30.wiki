@@ -46,6 +46,7 @@ These are notes cut from the standard one-hour presentation.
 
 ###	PRICING
 - Free website
+- HTTP/1.1 403 Site Disabled
 - Shared website = $13/mo => 18/mo (+33%) (custom domain name, auto scale)
 - Basic website w/ Always On = $72/mo
 - Standard Scheduler = $18/mo (1 min)

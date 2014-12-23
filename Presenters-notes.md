@@ -3,6 +3,8 @@ Hacking on Azure - presenter's notes.
 ## 00 : PREP
 
 1. Visual Studio running
+    1. Light Theme
+1. Postman open
 1. Skype, Dropbox, etc, stopped.
 1. Power > High Performance
 1. On-access scan > Off
@@ -22,6 +24,8 @@ Hacking on Azure - presenter's notes.
     1. Open Monaco
     1. Turn on Application logs
 1. Stopwatch
+1. Plug in phone power
+1. Turn on WebJob!!!
 
 ## 00 : SPLASH
 
@@ -36,27 +40,29 @@ Hacking on Azure - presenter's notes.
 		- Reliability (process management, recycles when process dies, or app.js is updated)
 		- Scalability (Multiple Node.exe processes per IIS Application.)
 - What I prepared earlier:
-	- Visual Studio 2013 Update 3
+	- Visual Studio 2015 Preview with latest dev preview of NTVS
+    - Visual Studio 2013 Update 4
 	- Web Essentials
-	- [NTVS 1.0 beta 2](http://nodejstools.codeplex.com/)
+	- [NTVS 1.0 beta 3](http://nodejstools.codeplex.com/)
 
 
 ## 10 : DEMO - Node.js + NTVS + Azure Websites (15)
 
-- New Project > JavaScript > Node.js > Azure Express Application
-	- Gotcha: Turn off intellisense for Node.js editor.
+- New Project > JavaScript > Node.js > Basic Azure Node.js Express 3 Application
 	- Observe a web.config file for iisnode
 	- Run node.exe from console
 	- Run Project in debug
-	- AppSetting gotchas
-		- Env vars don't show up in watch.
-		- App.config appSettings aren't available (use dotenv)
 - Start up Postman
 - GET /api/scouts/ - 404 not found
 - Implement /api/scouts/
 - Postman GET /api/scouts/ - 200 OK
-	- _Can save in a collection and run automatically using Newman_
+- Demo breakpoint, debugging, locals, callstack, watch.
+- Demo console logging
 - _Now can publish to Azure using Web Publish or Github deploy_
+- Questions?
+    - _Who has got this far?_
+    - _Anyone published Node.js to Azure Websites?_
+    - _Any problems?_
 
 
 ## 25 : SPOTIFY WEB API (10)
@@ -72,11 +78,12 @@ Hacking on Azure - presenter's notes.
 
 
 ## 35 : Jukebox 30 (10)
-- (Start up 4 Chrome instances, new Jukebox, checkerboard synced players)
-- Demo app is a Jukebox-style Radio app plays a random track from a playlist on multiple web clients. It uses socket.io to keep the players in sync so that
-  Alice and Bob and their friends can enjoy the same track at the same moment in time.
+- Very quick demo:
+    - Create Jukebox -> Load list of Playlists -> Add Playlist -> Start Player
+- _Jukebox30 is a Jukebox-style Radio app plays a random track from a playlist on multiple web clients. It uses 
+    socket.io to keep the players in sync so that
+  Alice and Bob and their friends can enjoy the same track at the same moment in time._
 - Because of the Spotify limitation on playing full tracks, only the 30" previews are used, hence _"Jukebox 30"_.
-	- This also keeps the demo simple as no authentication is needed to play 30" previews, and I can avoid complex playhead syncronisation logic.
 - Architecture
 - "New" Azure Portal
     - Streaming logs
@@ -123,15 +130,6 @@ Hacking on Azure - presenter's notes.
         - (_there is a trick for that_) Publish wizard DNG
 - GOTCHA: MaxPollingInterval (!) 
 	- [Defaults to 10 mins](http://azure.microsoft.com/blog/2014/08/21/announcing-the-0-4-0-beta-preview-of-microsoft-azure-webjobs-sdk/)
-
-
-## 65 : WALKTHROUGH: Express API, Table Storage (10)
-- Postman: Call /api/jukeboxes
-- NTVS: Debug with breakpoint in app.js and explore:
-- jukeboxservice.js
-+ tablestorage.js
-	- Mapping "entries" to "entities"
-	- When querying, there is no order by, but results are sorted by Partition Key, then Row Key.
 
 
 ## 75 : OUTRO (5)
