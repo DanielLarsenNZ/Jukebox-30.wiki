@@ -41,9 +41,8 @@ Hacking on Azure - presenter's notes.
 		- Scalability (Multiple Node.exe processes per IIS Application.)
 - What I prepared earlier:
 	- Visual Studio 2015 Preview with latest dev preview of NTVS
-    - Visual Studio 2013 Update 4
-	- Web Essentials
 	- [NTVS 1.0 beta 3](http://nodejstools.codeplex.com/)
+- I ‚ô• Node.js - Haraka, SMTP (sendmail) server, Craigslist decommission 50% of their mail servers (was postfix)
 
 
 ## 10 : DEMO - Node.js + NTVS + Azure Websites (15)
@@ -85,8 +84,6 @@ Hacking on Azure - presenter's notes.
   Alice and Bob and their friends can enjoy the same track at the same moment in time._
 - Because of the Spotify limitation on playing full tracks, only the 30" previews are used, hence _"Jukebox 30"_.
 - Architecture
-- "New" Azure Portal
-    - Streaming logs
 
 
 ## 45 : Queue Storage, WebJobs (10)
@@ -102,13 +99,13 @@ Hacking on Azure - presenter's notes.
     - Geo/Zone/Local redundancy. At a minimum there will be 3 copies of your data in the Azure Data Centre.
     - You must Request to de-queue. This means Polling. There is no event or websocket system.
     - Cheap. Charged by requests per month and total storage size.
-    - If you needInstant Notification, Guaranteed Delivery, FIFO and other enterprise Service Bus features, consider 
+    - If you need Instant Notification, Guaranteed Delivery, FIFO and other enterprise Service Bus features, consider 
       Azure ServiceBus, which is also supported out of the box by the Azure Storage SDK for Node.js and the WebJobs SDK.
 - About WebJobs
     - Simple jobs that can run continuously (endless loop) or to a schedule.
     - Jobs can be EXEs, .JS and more.
-    - Can run in same Azure Website as Appor in a standalone Azure Website.
-    - Continuous requires ìAlways Onîrequires Basic or Standard plan.
+    - Can run in same Azure Website as App or in a standalone Azure Website.
+    - Continuous requires ‚ÄúAlways On‚Äù requires Basic or Standard plan.
     - WebJobs SDK is a .NET library that simplifies Queue polling, poison message handling, etc.
 
 

@@ -1,0 +1,1 @@
+Great blog by Julie Lerman on Table Storage: http://msdn.microsoft.com/en-us/magazine/ff796231.aspx
